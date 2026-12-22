@@ -2,210 +2,26 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ComicVault</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090d"><title>ComicVault</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090a0f;color:white;font-family:Arial,sans-serif}
-header{padding:24px 20px;background:linear-gradient(#20212b,#090a0f)}
-.logo{font-size:28px;font-weight:900;color:#e50914;letter-spacing:2px}
-.sub{color:#999;font-size:11px;margin-top:5px}
-.hero{padding:20px;background:linear-gradient(120deg,#28202b,#12141e)}
-h1{font-size:27px;margin:0 0 8px}
-p{color:#aaa;font-size:13px}
-input{width:100%;padding:13px;background:#171923;color:white;border:1px solid #444;border-radius:7px;margin:8px 0}
-button{border:0;border-radius:7px;background:#e50914;color:white;padding:12px 16px;font-weight:bold}
-#status{padding:15px 20px;color:#bbb;font-size:12px}
-.stats{display:flex;gap:10px;padding:0 20px 15px}
-.stat{background:#191b25;padding:13px;border-radius:8px;flex:1}
-.stat b{display:block;font-size:23px}
-.stat small{color:#999}
-section{padding:10px 20px 22px}
-h2{font-size:18px;margin:8px 0 14px}
-.category{margin-bottom:27px}
-.category-title{font-size:18px;font-weight:bold;margin-bottom:12px}
-.category-title small{display:block;font-size:11px;color:#888;font-weight:normal;margin-top:4px}
-.books{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
-.book{flex:0 0 135px;background:#191b25;border-radius:8px;overflow:hidden}
-.cover{height:175px;background:linear-gradient(145deg,#333344,#14151d);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;color:#e50914;font-weight:bold;font-size:13px;overflow-wrap:anywhere}
-.info{padding:9px;font-size:11px;overflow-wrap:anywhere}
-.info small{display:block;color:#999;margin-top:5px}
-.folder{margin:10px 0 0 14px;padding:12px;border-left:2px solid #444}
-.folder-name{font-size:14px;font-weight:bold;margin-bottom:10px;color:#ddd}
-.empty{color:#888;font-size:13px}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#09090d;color:#fff;font-family:Arial,sans-serif}header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#09090d;position:sticky;top:0;z-index:5;border-bottom:1px solid #202027}.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#ed2635;cursor:pointer}nav{font-size:12px;color:#bbb;cursor:pointer}.hero{min-height:270px;padding:42px 22px;background:linear-gradient(90deg,#09090d 5%,#09090dcc 58%,#09090d33),linear-gradient(0deg,#09090d,#33202b);display:flex;flex-direction:column;justify-content:center}.eyebrow{color:#ed2635;font-size:11px;font-weight:bold;letter-spacing:3px}.hero h1{font-size:38px;line-height:1.05;margin:13px 0 10px}.hero p{color:#aaa;font-size:13px;line-height:1.6;max-width:340px}input{width:100%;max-width:500px;background:#17171f;border:1px solid #34343d;color:#ddd;padding:12px;border-radius:5px;margin-top:12px}button{border:0;border-radius:5px;padding:12px 16px;font-weight:bold;cursor:pointer}.primary{background:#ed2635;color:#fff;margin-top:10px;width:max-content}#status{padding:13px 20px;color:#999;font-size:12px}.stats{display:flex;gap:25px;padding:5px 20px 18px;color:#999;font-size:11px}.stats b{color:white;font-size:19px;margin-right:5px}.section{padding:10px 0 22px}.section-head{padding:0 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head h2{font-size:18px;margin:0}.section-head button{background:none;color:#aaa;padding:5px;font-size:11px}.books{display:flex;gap:12px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}.books::-webkit-scrollbar{display:none}.book{flex:0 0 132px;min-width:0}.cover{height:177px;border-radius:6px;display:flex;align-items:end;padding:12px;position:relative;overflow:hidden;background:linear-gradient(145deg,#343044,#171721)}.cover:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff12;top:-30px;right:-35px}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 75%)}.cover span{position:relative;z-index:1;font-size:13px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}.book-title{font-size:11px;color:#ddd;margin-top:8px;line-height:1.4;overflow-wrap:anywhere}.book-size{font-size:10px;color:#777;margin-top:4px}#detail{display:none;padding:22px 0 55px}.detail-top{padding:0 20px 22px}.back{background:#292932;color:#fff;margin-bottom:22px}.detail-title{font-size:29px;margin:0 0 7px}.detail-sub{font-size:12px;color:#999}.empty{padding:25px 20px;color:#888;font-size:13px}footer{padding:30px 20px;color:#555;font-size:10px;text-align:center}@media(min-width:650px){.hero{padding-left:45px;min-height:340px}.hero h1{font-size:52px}.book{flex-basis:155px}.cover{height:205px}}
+</style></head>
 <body>
-<header>
- <div class="logo">COMICVAULT</div>
- <div class="sub">YOUR DIGITAL COMIC UNIVERSE</div>
-</header>
-
-<div class="hero">
- <h1>Arşivini keşfet.</h1>
- <p>MEGA klasörlerin otomatik kategorilere dönüşsün.</p>
- <input id="megaUrl" value="https://mega.nz/folder/Co0lDBgR#PTYmB4Qyb73gULoIH8P8rw">
- <button id="scanBtn" onclick="scan()">KOLEKSİYONU TARA</button>
-</div>
-
-<div class="stats">
- <div class="stat"><b id="count">0</b><small>ÇİZGİ ROMAN</small></div>
- <div class="stat"><b id="folders">0</b><small>KATEGORİ / KLASÖR</small></div>
-</div>
-
-<div id="status">Arşiv henüz taranmadı.</div>
-<main id="categories">
- <section><div class="empty">Kategoriler burada görünecek.</div></section>
-</main>
-
+<header><div class="logo" onclick="goHome()">COMICVAULT</div><nav onclick="document.getElementById('megaUrl').scrollIntoView({behavior:'smooth'})">MEGA ARŞİVİ ↗</nav></header>
+<main id="home"><div class="hero"><div class="eyebrow">YOUR DIGITAL COMIC UNIVERSE</div><h1>Bir evren.<br>Binlerce hikâye.</h1><p>Koleksiyonunu keşfet. Her evren, kendi kategorileriyle burada.</p><input id="megaUrl" value="https://mega.nz/folder/Co0lDBgR#PTYmB4Qyb73gULoIH8P8rw" placeholder="MEGA klasör bağlantısı"><button class="primary" id="scanBtn" onclick="scan()">▶ KOLEKSİYONU TARA</button></div><div id="status">MEGA arşivini tarayarak koleksiyonunu oluştur.</div><div class="stats"><div><b id="count">0</b>ÇİZGİ ROMAN</div><div><b id="catCount">0</b>KOLEKSİYON</div></div><div id="categories"><div class="empty">Koleksiyonunu görmek için yukarıdaki Tara düğmesine bas.</div></div></main>
+<section id="detail"><div class="detail-top"><button class="back" onclick="goHome()">← Ana sayfa</button><h1 class="detail-title" id="detailTitle"></h1><div class="detail-sub" id="detailSub"></div></div><div id="detailContent"></div></section><footer>COMICVAULT · YOUR DIGITAL COMIC UNIVERSE</footer>
 <script type="module">
-import {File as MegaFile} from
-'https://unpkg.com/megajs@1.3.10/dist/main.browser-es.mjs';
-
-const $=id=>document.getElementById(id);
-
-window.scan=async function(){
- const btn=$('scanBtn');
- btn.disabled=true;
- btn.textContent='TARANIYOR...';
- $('status').textContent='MEGA klasörleri okunuyor...';
- $('categories').innerHTML='';
-
- try{
-  const folder=MegaFile.fromURL($('megaUrl').value.trim());
-  const root=await folder.loadAttributes();
-  if(!root?.children) throw Error('Klasör içeriği okunamadı.');
-
-  let comicCount=0,folderCount=0;
-  const makeTree=(nodes,path='')=>{
-   return (nodes||[]).map(f=>{
-    if(f.children){
-     folderCount++;
-     return {
-      name:f.name,
-      path:path?path+'/'+f.name:f.name,
-      children:makeTree(f.children,path?path+'/'+f.name:f.name),
-      comics:[]
-     };
-    }
-    if(/\.(cbr|cbz)$/i.test(f.name||'')){
-     comicCount++;
-     return {name:f.name,size:f.size||0,file:f,path};
-    }
-    return null;
-   }).filter(Boolean);
-  };
-
-  const tree=makeTree(root.children);
-  $('count').textContent=comicCount;
-  $('folders').textContent=folderCount;
-  $('status').textContent=comicCount+' çizgi roman ve '+folderCount+' klasör bulundu.';
-  renderTree(tree);
-
- }catch(e){
-  $('status').textContent='Hata: '+(e.message||e);
-  $('categories').innerHTML='<section class="empty">Tarama başarısız oldu.</section>';
- }finally{
-  btn.disabled=false;
-  btn.textContent='YENİDEN TARA';
- }
-};
-
-function renderTree(nodes,level=0){
- const host=$('categories');
- if(level===0)host.innerHTML='';
- for(const item of nodes){
-  if(item.children){
-   const section=document.createElement('section');
-   section.className='category';
-   const title=document.createElement('div');
-   title.className='category-title';
-   title.textContent='📁 '+item.name;
-   const count=document.createElement('small');
-   count.textContent=item.children.reduce((n,x)=>n+(x.children?0:1),0)+' doğrudan içerik';
-   title.appendChild(count);
-   section.appendChild(title);
-
-   const books=document.createElement('div');
-   books.className='books';
-   item.children.filter(x=>!x.children).forEach(x=>books.appendChild(bookCard(x)));
-   if(!books.children.length){
-    const empty=document.createElement('div');
-    empty.className='empty';
-    empty.textContent='Bu klasörde doğrudan çizgi roman yok.';
-    section.appendChild(empty);
-   }else section.appendChild(books);
-
-   host.appendChild(section);
-
-   const nested=item.children.filter(x=>x.children);
-   if(nested.length){
-    const sub=document.createElement('div');
-    sub.className='folder';
-    const old=host;
-    const fragment=document.createDocumentFragment();
-    nested.forEach(x=>{
-     const wrapper=document.createElement('div');
-     wrapper.className='category';
-     const heading=document.createElement('div');
-     heading.className='folder-name';
-     heading.textContent='📁 '+x.name;
-     wrapper.appendChild(heading);
-     const row=document.createElement('div');
-     row.className='books';
-     x.children.filter(y=>!y.children).forEach(y=>row.appendChild(bookCard(y)));
-     wrapper.appendChild(row);
-     const deep=x.children.filter(y=>y.children);
-     if(deep.length){
-      const nestedBox=document.createElement('div');
-      nestedBox.className='folder';
-      deep.forEach(y=>addNested(nestedBox,y));
-      wrapper.appendChild(nestedBox);
-     }
-     fragment.appendChild(wrapper);
-    });
-    sub.appendChild(fragment);
-    old.appendChild(sub);
-   }
-  }
- }
-}
-
-function addNested(host,item){
- const wrap=document.createElement('div');
- wrap.className='category';
- const title=document.createElement('div');
- title.className='folder-name';
- title.textContent='📁 '+item.name;
- wrap.appendChild(title);
- const row=document.createElement('div');
- row.className='books';
- item.children.filter(x=>!x.children).forEach(x=>row.appendChild(bookCard(x)));
- wrap.appendChild(row);
- item.children.filter(x=>x.children).forEach(x=>addNested(wrap,x));
- host.appendChild(wrap);
-}
-
-function bookCard(item){
- const card=document.createElement('div');
- card.className='book';
- const cover=document.createElement('div');
- cover.className='cover';
- cover.textContent=item.name.replace(/\.(cbr|cbz)$/i,'');
- const info=document.createElement('div');
- info.className='info';
- info.textContent=item.name;
- const size=document.createElement('small');
- size.textContent=formatSize(item.size);
- info.appendChild(size);
- card.append(cover,info);
- return card;
-}
-function formatSize(n){
- return n>1073741824?(n/1073741824).toFixed(1)+' GB':
- n>1048576?(n/1048576).toFixed(1)+' MB':'';
-}
-</script>
-</body>
-</html>
+import {File as MegaFile} from 'https://unpkg.com/megajs@1.3.10/dist/main.browser-es.mjs';
+const $=id=>document.getElementById(id);let roots=[];
+const palettes=['linear-gradient(145deg,#6b2436,#17121d)','linear-gradient(145deg,#214b63,#10151e)','linear-gradient(145deg,#72502b,#19151b)','linear-gradient(145deg,#45336b,#15121e)','linear-gradient(145deg,#28604e,#101a19)','linear-gradient(145deg,#713c25,#1b1515)'];
+function makeTree(entries){return(entries||[]).map(entry=>{if(entry.children)return{type:'folder',name:entry.name,children:makeTree(entry.children)};if(/\.(cbr|cbz)$/i.test(entry.name||''))return{type:'comic',name:entry.name,size:entry.size||0,file:entry};return null}).filter(Boolean)}
+function comicsIn(node){if(node.type==='comic')return[node];return(node.children||[]).flatMap(comicsIn)}
+window.scan=async()=>{const btn=$('scanBtn');btn.disabled=true;btn.textContent='TARANIYOR...';$('status').textContent='MEGA klasör yapısı okunuyor...';try{const root=await MegaFile.fromURL($('megaUrl').value.trim()).loadAttributes();if(!root?.children)throw Error('Klasör içeriği okunamadı.');roots=makeTree(root.children);const total=roots.reduce((n,x)=>n+comicsIn(x).length,0);$('count').textContent=total;$('catCount').textContent=roots.filter(x=>x.type==='folder'&&comicsIn(x).length).length;$('status').textContent=total+' çizgi roman bulundu. Kategoriler hazır.';renderHome()}catch(e){$('status').textContent='Tarama hatası: '+(e.message||e);$('categories').innerHTML='<div class="empty">Arşiv okunamadı. MEGA bağlantısını kontrol et.</div>'}finally{btn.disabled=false;btn.textContent='▶ KOLEKSİYONU TARA'}};
+function renderHome(){const host=$('categories');host.innerHTML='';roots.forEach(node=>{if(node.type==='folder'&&comicsIn(node).length)host.appendChild(categoryRow(node,()=>openCategory(node)))});const loose=roots.filter(x=>x.type==='comic');if(loose.length)host.appendChild(comicRow('Diğer Çizgi Romanlar',loose));if(!host.children.length)host.innerHTML='<div class="empty">Bu arşivde CBR veya CBZ dosyası bulunamadı.</div>'}
+function categoryRow(node,onOpen){const section=document.createElement('section');section.className='section';const head=document.createElement('div');head.className='section-head';const title=document.createElement('h2');title.textContent=node.name;const more=document.createElement('button');more.textContent='KATEGORİYİ AÇ →';more.onclick=onOpen;head.append(title,more);const row=document.createElement('div');row.className='books';comicsIn(node).slice(0,30).forEach((comic,i)=>row.appendChild(makeCard(comic,i)));section.append(head,row);return section}
+function comicRow(label,items){const section=document.createElement('section');section.className='section';const head=document.createElement('div');head.className='section-head';const title=document.createElement('h2');title.textContent=label;head.appendChild(title);const row=document.createElement('div');row.className='books';items.forEach((c,i)=>row.appendChild(makeCard(c,i)));section.append(head,row);return section}
+function openCategory(node){$('home').style.display='none';$('detail').style.display='block';$('detailTitle').textContent=node.name;$('detailSub').textContent=comicsIn(node).length+' çizgi roman';const host=$('detailContent');host.innerHTML='';const folders=node.children.filter(x=>x.type==='folder'&&comicsIn(x).length);const direct=node.children.filter(x=>x.type==='comic');folders.forEach(child=>host.appendChild(categoryRow(child,()=>openCategory(child))));if(direct.length)host.appendChild(comicRow(folders.length?'Diğer Çizgi Romanlar':node.name,direct));if(!folders.length&&!direct.length)host.innerHTML='<div class="empty">Bu kategoride çizgi roman bulunamadı.</div>';window.scrollTo(0,0)}
+function makeCard(comic,index){const card=document.createElement('div');card.className='book';const cover=document.createElement('div');cover.className='cover';cover.style.background=palettes[index%palettes.length];const label=document.createElement('span');label.textContent=comic.name.replace(/\.(cbr|cbz)$/i,'');cover.appendChild(label);const title=document.createElement('div');title.className='book-title';title.textContent=comic.name;const size=document.createElement('div');size.className='book-size';size.textContent=formatSize(comic.size);card.append(cover,title,size);return card}
+function formatSize(n){if(!n)return'';if(n>1073741824)return(n/1073741824).toFixed(1)+' GB';if(n>1048576)return(n/1048576).toFixed(1)+' MB';return(n/1024).toFixed(0)+' KB'}
+window.goHome=()=>{$('detail').style.display='none';$('home').style.display='block';window.scrollTo(0,0)};
+</script></body></html>
