@@ -7,105 +7,88 @@
 <title>ComicVault</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101116;color:#f5f5f5;font-family:Arial,sans-serif;padding:22px}
+body{
+  margin:0;
+  background:#101116;
+  color:#f5f5f5;
+  font-family:Arial,sans-serif;
+  padding:22px
+}
 h1{letter-spacing:3px;margin-bottom:5px}
 .sub{color:#999;margin-bottom:25px}
-input{width:100%;padding:15px;border:1px solid #393943;border-radius:10px;background:#1c1d25;color:white;font-size:14px}
-button{padding:14px 18px;border:0;border-radius:10px;background:#e6b84a;color:#171717;font-weight:bold;margin-top:12px;width:100%;font-size:15px}
-#status{color:#bbb;margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{background:#1c1d25;padding:15px;border-radius:12px;min-width:0}
-.cover{height:155px;background:#292a34;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:12px}
-.name{font-size:13px;word-break:break-word;line-height:1.4}
-.meta{font-size:11px;color:#999;margin-top:7px}
-.item a{display:block;text-align:center;color:#e6b84a;margin-top:12px;text-decoration:none;font-size:13px}
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #393943;
+  border-radius:10px;
+  background:#1c1d25;
+  color:white;
+  font-size:14px
+}
+button{
+  padding:14px 18px;
+  border:0;
+  border-radius:10px;
+  background:#e6b84a;
+  color:#171717;
+  font-weight:bold;
+  margin-top:12px;
+  width:100%;
+  font-size:15px
+}
+#status{
+  color:#bbb;
+  margin:20px 0;
+  line-height:1.7;
+  overflow-wrap:anywhere
+}
 </style>
 </head>
 <body>
 <h1>COMICVAULT</h1>
-<div class="sub">Bulut çizgi roman kütüphanen</div>
-
-<input id="megaLink" placeholder="MEGA klasör bağlantısını yapıştır">
+<div class="sub">MEGA bağlantı kontrolü</div>
+<input
+  id="megaLink"
+  value="https://mega.nz/folder/Co0lDBgR#PTYmB4Qyb73gULoIH8P8rw"
+  placeholder="MEGA klasör bağlantısını yapıştır">
 <button id="scan">Klasörü tara</button>
 <div id="status">Henüz tarama yapılmadı.</div>
-<div class="grid" id="library"></div>
-
 <script type="module">
 import { File as MegaFile } from
 'https://unpkg.com/megajs@1.3.10/dist/main.browser-es.mjs';
-
-const scanButton=document.getElementById('scan');
-const status=document.getElementById('status');
-const library=document.getElementById('library');
-
-scanButton.addEventListener('click',scan);
-
-async function scan(){
- const url=document.getElementById('megaLink').value.trim();
- library.innerHTML='';
-
- if(!url.includes('mega.nz')){
-  status.textContent='Geçerli bir MEGA klasör bağlantısı gir.';
-  return;
- }
-
- scanButton.disabled=true;
- status.textContent='MEGA klasörüne bağlanılıyor...';
-
- try{
-  const folder=MegaFile.fromURL(url);
-folder.api.userAgent = null;
-await folder.loadAttributes();
-
-  const files=folder.children || [];
-
-  if(!files.length){
-   status.textContent='Klasör boş görünüyor veya dosya listesi alınamadı.';
-   return;
+const scanButton = document.getElementById('scan');
+const status = document.getElementById('status');
+scanButton.addEventListener('click', scan);
+async function scan() {
+  const url = document.getElementById('megaLink').value.trim();
+  scanButton.disabled = true;
+  status.textContent = 'MEGA bağlantısı kontrol ediliyor...';
+  try {
+    const folder = MegaFile.fromURL(url);
+    folder.api.userAgent =
+      'MEGAJS-Demos (+https://mega.js.org/)';
+    await folder.loadAttributes();
+    const files = folder.children || [];
+    const all = folder.filter(
+      f => true,
+      true
+    );
+    const comics = all.filter(f =>
+      /\.(cbr|cbz|pdf|zip)$/i.test(f.name || '')
+    );
+    status.textContent =
+      'Üst klasördeki öğe sayısı: ' + files.length +
+      '\nAlt klasörler dahil öğe sayısı: ' + all.length +
+      '\nÇizgi roman sayısı: ' + comics.length +
+      '\nBulunan ilk öğeler: ' +
+      all.slice(0, 10).map(f => f.name).join(', ');
+  } catch (error) {
+    console.error(error);
+    status.textContent =
+      'HATA: ' + (error.message || error);
+  } finally {
+    scanButton.disabled = false;
   }
-
-  const comics=folder.filter(
-  f=> /\.(cbr|cbz|pdf|zip)$/i.test(f.name||''),
-  true
-);
-
-  status.textContent=
-   comics.length+' çizgi roman bulundu.';
-
-  comics.forEach(file=>{
-   const card=document.createElement('div');
-   card.className='item';
-
-   const cover=document.createElement('div');
-   cover.className='cover';
-   cover.textContent='📚';
-
-   const name=document.createElement('div');
-   name.className='name';
-   name.textContent=file.name;
-
-   const meta=document.createElement('div');
-   meta.className='meta';
-   meta.textContent=(file.size ?
-    (file.size/1048576).toFixed(1)+' MB · ' : '')+
-    file.name.split('.').pop().toUpperCase();
-
-   const link=document.createElement('a');
-   link.textContent='MEGA’da aç ↗';
-   link.href=url;
-   link.target='_blank';
-   link.rel='noopener';
-
-   card.append(cover,name,meta,link);
-   library.append(card);
-  });
-
- }catch(error){
-  console.error(error);
-  status.textContent='Tarama başarısız: '+error.message;
- }finally{
-  scanButton.disabled=false;
- }
 }
 </script>
 </body>
