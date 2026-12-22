@@ -1,94 +1,136 @@
 
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ComicVault</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#101116;
-  color:#f5f5f5;
-  font-family:Arial,sans-serif;
-  padding:22px
-}
-h1{letter-spacing:3px;margin-bottom:5px}
-.sub{color:#999;margin-bottom:25px}
-input{
-  width:100%;
-  padding:15px;
-  border:1px solid #393943;
-  border-radius:10px;
-  background:#1c1d25;
-  color:white;
-  font-size:14px
-}
-button{
-  padding:14px 18px;
-  border:0;
-  border-radius:10px;
-  background:#e6b84a;
-  color:#171717;
-  font-weight:bold;
-  margin-top:12px;
-  width:100%;
-  font-size:15px
-}
-#status{
-  color:#bbb;
-  margin:20px 0;
-  line-height:1.7;
-  overflow-wrap:anywhere
-}
+body{margin:0;background:#090a0f;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 20px 18px;background:linear-gradient(180deg,#171923,#090a0f)}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#e50914}
+.sub{color:#999;font-size:12px;margin-top:5px}
+.hero{padding:24px 20px 28px;background:linear-gradient(120deg,#25202a,#11131c)}
+.hero h1{font-size:29px;margin:0 0 8px}
+.hero p{color:#bbb;font-size:13px;line-height:1.5}
+button{background:#e50914;color:white;border:0;border-radius:7px;padding:13px 18px;font-weight:bold;font-size:14px}
+input{width:100%;padding:13px;border:1px solid #383b48;border-radius:7px;background:#171923;color:white;margin:10px 0}
+.stats{display:flex;gap:10px;padding:18px 20px}
+.stat{flex:1;background:#171923;padding:15px;border-radius:9px}
+.stat b{font-size:23px;display:block}
+.stat span{font-size:11px;color:#999}
+section{padding:8px 20px 24px}
+h2{font-size:17px;margin:12px 0}
+#status{font-size:12px;color:#bbb;padding:12px 20px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.book{background:#171923;border-radius:9px;overflow:hidden;min-width:0}
+.cover{height:190px;background:linear-gradient(145deg,#292d3b,#11131a);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#e50914;font-weight:900;font-size:19px;overflow-wrap:anywhere}
+.info{padding:10px;font-size:12px;overflow-wrap:anywhere}
+.info small{display:block;color:#999;margin-top:5px}
+.empty{color:#888;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
-<h1>COMICVAULT</h1>
-<div class="sub">MEGA bağlantı kontrolü</div>
-<input
-  id="megaLink"
-  value="https://mega.nz/folder/Co0lDBgR#PTYmB4Qyb73gULoIH8P8rw"
-  placeholder="MEGA klasör bağlantısını yapıştır">
-<button id="scan">Klasörü tara</button>
-<div id="status">Henüz tarama yapılmadı.</div>
+<header>
+ <div class="logo">COMICVAULT</div>
+ <div class="sub">YOUR DIGITAL COMIC UNIVERSE</div>
+</header>
+<div class="hero">
+ <h1>Çizgi roman arşivin.</h1>
+ <p>MEGA arşivini tara, koleksiyonundaki çizgi romanları keşfet.</p>
+ <input id="megaUrl" value="https://mega.nz/folder/Co0lDBgR#PTYmB4Qyb73gULoIH8P8rw" placeholder="MEGA klasör bağlantısı">
+ <button id="scanBtn" onclick="scan()">KOLEKSİYONU TARA</button>
+</div>
+<div class="stats">
+ <div class="stat"><b id="count">0</b><span>ÇİZGİ ROMAN</span></div>
+ <div class="stat"><b id="folders">0</b><span>KLASÖR</span></div>
+</div>
+<div id="status">MEGA arşivi henüz taranmadı.</div>
+<section>
+ <h2>Koleksiyonun</h2>
+ <div id="results" class="grid">
+  <div class="empty">Çizgi romanların burada görünecek.</div>
+ </div>
+</section>
 <script type="module">
 import { File as MegaFile } from
 'https://unpkg.com/megajs@1.3.10/dist/main.browser-es.mjs';
-const scanButton = document.getElementById('scan');
-const status = document.getElementById('status');
-scanButton.addEventListener('click', scan);
-async function scan() {
-  const url = document.getElementById('megaLink').value.trim();
-  scanButton.disabled = true;
-  status.textContent = 'MEGA bağlantısı kontrol ediliyor...';
-  try {
-    const folder = MegaFile.fromURL(url);
-    folder.api.userAgent =
-      'MEGAJS-Demos (+https://mega.js.org/)';
-    await folder.loadAttributes();
-    const files = folder.children || [];
-    const all = folder.filter(
-      f => true,
-      true
-    );
-    const comics = all.filter(f =>
-      /\.(cbr|cbz|pdf|zip)$/i.test(f.name || '')
-    );
-    status.textContent =
-      'Üst klasördeki öğe sayısı: ' + files.length +
-      '\nAlt klasörler dahil öğe sayısı: ' + all.length +
-      '\nÇizgi roman sayısı: ' + comics.length +
-      '\nBulunan ilk öğeler: ' +
-      all.slice(0, 10).map(f => f.name).join(', ');
-  } catch (error) {
-    console.error(error);
-    status.textContent =
-      'HATA: ' + (error.message || error);
-  } finally {
-    scanButton.disabled = false;
-  }
+
+const $ = id => document.getElementById(id);
+let comics = [];
+
+window.scan = async function(){
+ const btn=$('scanBtn');
+ const status=$('status');
+ const results=$('results');
+ btn.disabled=true;
+ btn.textContent='TARANIYOR...';
+ comics=[];
+ $('count').textContent='0';
+ $('folders').textContent='0';
+ results.innerHTML='';
+ status.textContent='MEGA bağlantısı kuruluyor...';
+
+ try{
+  const url=$('megaUrl').value.trim();
+  if(!url.includes('mega.nz/folder/')) throw Error('Geçerli bir MEGA klasör bağlantısı gir.');
+
+  const folder=MegaFile.fromURL(url);
+  const root=await folder.loadAttributes();
+  if(!root || !root.children) throw Error('Klasör içeriği okunamadı. Bağlantı herkese açık mı kontrol et.');
+
+  let folderCount=0;
+  let visited=0;
+  const walk=(nodes)=>{
+   for(const file of nodes||[]){
+    visited++;
+    if(file.children){
+     folderCount++;
+     walk(file.children);
+    }else if(/\.(cbr|cbz)$/i.test(file.name||'')){
+     comics.push(file);
+    }
+   }
+  };
+  walk(root.children);
+
+  $('count').textContent=comics.length;
+  $('folders').textContent=folderCount;
+  status.textContent=visited+' öğe incelendi. '+comics.length+' çizgi roman bulundu.';
+  render();
+
+ }catch(error){
+  console.error(error);
+  status.textContent='Tarama hatası: '+(error.message||String(error));
+  results.innerHTML='<div class="empty">Arşiv okunamadı. Hata mesajını bana gönder.</div>';
+ }finally{
+  btn.disabled=false;
+  btn.textContent='YENİDEN TARA';
+ }
+};
+
+function render(){
+ const results=$('results');
+ if(!comics.length){
+  results.innerHTML='<div class="empty">CBR veya CBZ dosyası bulunamadı. Tarama mesajını kontrol et.</div>';
+  return;
+ }
+ results.innerHTML=comics.map((file,i)=>`
+  <div class="book">
+   <div class="cover">COMIC<br>VAULT</div>
+   <div class="info">${escapeHTML(file.name)}
+    <small>${formatSize(file.size)}</small>
+   </div>
+  </div>`).join('');
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatSize(n){
+ if(!n)return '';
+ return n>1073741824?(n/1073741824).toFixed(1)+' GB':(n/1048576).toFixed(1)+' MB';
 }
 </script>
 </body>
