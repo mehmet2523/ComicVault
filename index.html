@@ -54,7 +54,8 @@ async function scan(){
 
  try{
   const folder=MegaFile.fromURL(url);
-  await folder.loadAttributes();
+folder.api.userAgent = null;
+await folder.loadAttributes();
 
   const files=folder.children || [];
 
