@@ -64,9 +64,10 @@ await folder.loadAttributes();
    return;
   }
 
-  const comics=files.filter(f=>
-   /\.(cbr|cbz|pdf|zip)$/i.test(f.name||'')
-  );
+  const comics=folder.filter(
+  f=> /\.(cbr|cbz|pdf|zip)$/i.test(f.name||''),
+  true
+);
 
   status.textContent=
    comics.length+' çizgi roman bulundu.';
